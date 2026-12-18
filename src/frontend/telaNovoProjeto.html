@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>+NR SPACE</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alata&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main>
+        <header class="cabecalho">
+                <h1>+NR SPACE</h1>
+                <a href="telaNovoProjeto.html">Novo Projeto</a>
+        </header>
+
+        <article class="banner">
+            <h1>NOVO PROJETO</h1>
+        </article>
+
+        <form class="formulario">
+            <div class="formulario-campo">
+                <label for="tit_proj">Título do projeto</label>
+                <input type="text" id="tit_proj" name="tituloproj" maxlength="50">
+            </div>
+            <div class="formulario-campo">
+                <label for="id_equip">Equipes</label>
+                <select id="id_equip" name="idequipe">
+                    <option value="1">Engenharia</option>
+                    <option value="2">TI</option>
+                </select>
+            </div>
+            <div class="formulario-campo">
+                <label for="desc_proj">Descrição do projeto</label>
+                <textarea id="desc_proj" name="descricaoproj" maxlength="500"></textarea>
+            </div>
+            <div class="formulario-campo">
+                <label for="id_col">Colaboradores</label>
+                <select id="id_col" name="idcolaborador">
+                    <option value="1">Marcos</option>
+                    <option value="2">Bob</option>
+                </select>
+            </div>
+            <div class="formulario-campo">
+                <label for="tec_proj">Tecnologias e Ferramentas</label>
+                <input type="text" id="tec_proj" name="tecnologiasproj" maxlength="500">
+            </div>
+            <div class="formulario-campo">
+                <label for="hor_proj">Horas estimadas</label>
+                <input type="text" id="hor_proj" name="horasproj">
+            </div>
+            <div class="formulario-campo">
+                <label for="nec_proj">Necessidade de colaboração</label>
+                <textarea id="nec_proj" name="necessidadeproj" maxlength="500"></textarea>
+            </div>
+            <div class="formulario-campo">
+                <label for="status_proj">Status do projeto</label>
+                <input type="checkbox" id="status_proj" name="statusproj">
+            </div>
+            <div>
+            </div>
+            <div class="formulario-campo">
+                <input type="submit" value="Adicionar projeto">
+            </div>
+
+        </form>
+
+    
+
+
+
+    </main> 
+</body>
+</html>
