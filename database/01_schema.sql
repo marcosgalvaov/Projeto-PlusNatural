@@ -1,6 +1,3 @@
-create database plusnatural;
-use plusnatural;
-
 create table Projeto(
 	id_proj int primary key not null auto_increment,
     tit_proj varchar(50) not null,
