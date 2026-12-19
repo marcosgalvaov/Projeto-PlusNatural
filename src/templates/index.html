@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>+NR SPACE</title>
 
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="../static/css/style.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
     <main>
         <header class="cabecalho">
                 <h1>+NR SPACE</h1>
-                <a href="telaNovoProjeto.html">Novo Projeto</a>
+                <a href="{{ url_for('projetos') }}">Novo Projeto</a>
         </header>
 
         <article class="banner">
@@ -26,27 +26,27 @@
         </article>
 
         <article class="area-projetos">
-            <div class="cartao-projeto">
-                <h1>NOME DO PROJETO</h1>
-                <h2>TAGS</h2>
-            </div>
-            <div class="cartao-projeto">
-                <h1>NOME DO PROJETO</h1>
-                <h2>TAGS</h2>
-            </div>
-            <div class="cartao-projeto">
-                <h1>NOME DO PROJETO</h1>
-                <h2>TAGS</h2>
-            </div>
-            <div class="cartao-projeto">
-                <h1>NOME DO PROJETO</h1>
-                <h2>TAGS</h2>
-            </div>
-            <div class="cartao-projeto">
-                <h1>NOME DO PROJETO</h1>
-                <h2>TAGS</h2>
-            </div>
-            
+
+            {% for projeto in projetos %}
+
+            <a href="{{ url_for('detalhes_projeto', id_proj=projeto.id_proj) }}" class="link-projeto">
+                
+                <div class="cartao-projeto">
+
+                    <h1>{{ projeto.tit_proj }}</h1>
+
+                    <h2>{{ projeto.tec_proj or 'Sem tecnologias cadastradas' }}</h2>
+
+                </div>
+
+            </a>
+
+            {% else %}
+
+                <p>Nenhum projeto cadastrado.</p>
+
+            {% endfor %}
+
         </article>
 
 
