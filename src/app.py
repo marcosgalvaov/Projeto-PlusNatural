@@ -1,11 +1,28 @@
-from flask import Flask, request, render_template, redirect, url_for, jsonify
+from flask import Flask, request, render_template, redirect, url_for, jsonify, abort
 from db import conectar_db
 
 app = Flask(__name__)
 
 @app.route('/')
 def inicio():
-    return 'PlusNatural funcionando!'
+
+    conexao = conectar_db()
+
+    try:
+        with conexao.cursor() as cursor:
+
+            cursor.execute("""
+                SELECT *
+                FROM Projeto
+                ORDER BY id_proj DESC
+            """)
+
+            projetos = cursor.fetchall()
+
+    finally:
+        conexao.close()
+
+    return render_template("index.html", projetos=projetos)
 
 @app.route("/projetos", methods=["GET", "POST"])
 def projetos():
@@ -151,6 +168,53 @@ def buscar_colaboradores():
 
     finally:
         conexao.close()
+
+@app.route('/projeto/<int:id_proj>')
+def detalhes_projeto(id_proj):
+
+    conexao = conectar_db()
+
+    try:
+        with conexao.cursor() as cursor:
+
+            # Buscar informações gerais do projeto
+            cursor.execute("""
+                SELECT *
+                FROM Projeto
+                WHERE id_proj = %s
+            """, (id_proj,))
+
+            projeto = cursor.fetchone()
+
+            # Verificar se o projeto existe
+            if projeto is None:
+                abort(404)
+
+            # Buscar colaboradores e suas respectivas equipes
+            cursor.execute("""
+                SELECT
+                    C.nome_col,
+                    C.func_col,
+                    E.seg_equip
+                FROM Participacao PA
+                INNER JOIN Colaborador C
+                    ON PA.id_col = C.id_col
+                INNER JOIN Equipe E
+                    ON C.id_equip = E.id_equip
+                WHERE PA.id_proj = %s
+                ORDER BY E.seg_equip, C.nome_col
+            """, (id_proj,))
+
+            colaboradores = cursor.fetchall()
+
+    finally:
+        conexao.close()
+
+    return render_template(
+        "detalhes_projeto.html",
+        projeto=projeto,
+        colaboradores=colaboradores
+    )
 
 
 if __name__ == '__main__':

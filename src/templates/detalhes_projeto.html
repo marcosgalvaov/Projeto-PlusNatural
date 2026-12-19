@@ -25,21 +25,42 @@
         <div class="caixa-detalhes">
             <div class="detalhes-gerais">
                 <h1>DESCRIÇÃO</h1>
-                <p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
+                <p>{{ projeto.tit_proj }}</p>
                 <h1>TECNOLOGIAS</h1>
-                <p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
+                <p>{{projeto.tec_proj}}</p>
                 <h1>NECESSIDADE DE COLABORAÇÃO</h1>
-                <p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
+                <p>{{projeto.nec_proj or 'Não informado'}}</p>
             </div>
             <div class="detalhes-especificos">
                 <h1>EQUIPES</h1>
-                <p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
+                {% set equipes = colaboradores | map(attribute='seg_equip') | unique | list %}
+
+                {% if equipes %}
+                    {% for equipe in equipes %}
+                        <p>{{ equipe }}</p>
+                    {% endfor %}
+                {% else %}
+                    <p>Nenhuma equipe associada.</p>
+                {% endif %}
                 <h1>CONTRIBUIDORES</h1>
-                <P>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</P>
+                {% if colaboradores %}
+                    {% for colaborador in colaboradores %}
+                        <p>
+                            {{ colaborador.nome_col }}
+                            - {{ colaborador.func_col }}
+                        </p>
+                    {% endfor %}
+                {% else %}
+                    <p>Nenhum colaborador associado.</p>
+                {% endif %}
                 <h1>ESTIMATIVA DE HORAS</h1>
-                <p>xxx horas</p>
+                <p>{{projeto.hor_proj or 'Não informado'}} horas</p>
                 <h1>STATUS</h1>
-                <p>xxxxx</p>
+                {% if projeto.status_proj %}
+                    <p>Ativo</p>
+                {% else %}
+                    <p>Inativo</p>
+                {% endif %}
 
             </div>
         </div>
