@@ -15,8 +15,12 @@
     <main>
         <header class="cabecalho">
                 <h1>+NR SPACE</h1>
-                <a href="telaNovoProjeto.html">Novo Projeto</a>
+                <a href="{{ url_for('projetos') }}">Novo Projeto</a>
         </header>
+
+        <div class="botao-voltar">
+            <a href="{{ url_for('inicio') }}">< VOLTAR</a>
+        </div>
 
         <article class="banner">
             <h1>NOVO PROJETO</h1>
@@ -25,16 +29,26 @@
         <form action="/projetos" method="POST" id="formProjeto" class="formulario">
             <div class="formulario-campo">
                 <label for="tit_proj">Título do projeto</label>
-                <input type="text" id="tit_proj" name="tit_proj" maxlength="50" required>
+                <input type="text" id="tit_proj" name="tit_proj" maxlength="50" required size="100">
             </div>
-            <div>
+            <div class="formulario-campo">
+                <label for="hor_proj">Horas estimadas</label>
+                <input type="number" id="hor_proj" name="hor_proj" size="4" min="1">
+            </div>
+    
+            <div class="formulario-campo">
+                <label for="desc_proj">Descrição do projeto</label>
+                <textarea id="desc_proj" name="desc_proj" maxlength="500" required></textarea>
+            </div>
+
+            <div class="formulario-campo">
             <h3>Equipes</h3>
 
             <div id="listaEquipes">
 
                 {% for equipe in equipes %}
 
-                    <label>
+                    <label style="color: black; font-weight: normal; font-size: medium;">
                         <input
                             type="checkbox"
                             name="equipes"
@@ -50,46 +64,44 @@
 
                 </div>
             </div>
+
             <div class="formulario-campo">
-                <label for="desc_proj">Descrição do projeto</label>
-                <textarea id="desc_proj" name="desc_proj" maxlength="500" required></textarea>
+                <label for="tec_proj">Tecnologias e Ferramentas</label>
+                <input type="text" id="tec_proj" name="tec_proj" maxlength="500">
             </div>
-            <div>
+
+            <div class="formulario-campo">
                 <h3>Colaboradores</h3>
 
                 <div id="listaColaboradores">
                     Selecione uma equipe para visualizar os colaboradores.
                 </div>
             </div>
-            <div class="formulario-campo">
-                <label for="tec_proj">Tecnologias e Ferramentas</label>
-                <input type="text" id="tec_proj" name="tec_proj" maxlength="500">
-            </div>
-            <div class="formulario-campo">
-                <label for="hor_proj">Horas estimadas</label>
-                <input type="text" id="hor_proj" name="hor_proj">
-            </div>
+        
             <div class="formulario-campo">
                 <label for="nec_proj">Necessidade de colaboração</label>
                 <textarea id="nec_proj" name="nec_proj" maxlength="500"></textarea>
             </div>
-            <div>
+
+            <div class="formulario-campo">
             <label for="status">Status</label>
 
             <select id="status_proj" name="status_proj" required>
                 <option value="1">Ativo</option>
                 <option value="0">Inativo</option>
             </select>
-        </div>
+            </div>
+            
             <div>
             </div>
+
             <div class="formulario-campo">
                 <input type="submit" value="Adicionar projeto">
             </div>
 
         </form>
 
-    
+        <footer><h1>+NR SPACE</h1></footer>
 
 
 

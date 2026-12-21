@@ -15,33 +15,51 @@
     <main>
         <header class="cabecalho">
                 <h1>+NR SPACE</h1>
-                <a href="telaNovoProjeto.html">Novo Projeto</a>
+                <a href="{{ url_for('projetos') }}">Novo Projeto</a>
         </header>
 
+        <div class="botao-voltar">
+            <a href="{{ url_for('inicio') }}">< VOLTAR</a>
+        </div>
+
         <article class="banner">
-            <h1>NOME DO PROJETO</h1>
+            <h1>{{projeto.tit_proj}}</h1>
         </article>
+
+        <a href="{{ url_for('editar_projeto', id_proj=projeto.id_proj) }}" class="botao-editar">
+            Editar projeto
+        </a>
 
         <div class="caixa-detalhes">
             <div class="detalhes-gerais">
                 <h1>DESCRIÇÃO</h1>
-                <p>{{ projeto.tit_proj }}</p>
+                <p>{{ projeto.desc_proj }}</p>
+
+                <h2></h2>
+
                 <h1>TECNOLOGIAS</h1>
                 <p>{{projeto.tec_proj}}</p>
+
+                <h2></h2>
+                
                 <h1>NECESSIDADE DE COLABORAÇÃO</h1>
                 <p>{{projeto.nec_proj or 'Não informado'}}</p>
             </div>
+
             <div class="detalhes-especificos">
                 <h1>EQUIPES</h1>
                 {% set equipes = colaboradores | map(attribute='seg_equip') | unique | list %}
 
                 {% if equipes %}
                     {% for equipe in equipes %}
-                        <p>{{ equipe }}</p>
+                        <span>{{ equipe }}</span>
                     {% endfor %}
                 {% else %}
                     <p>Nenhuma equipe associada.</p>
                 {% endif %}
+
+                <h2></h2>
+
                 <h1>CONTRIBUIDORES</h1>
                 {% if colaboradores %}
                     {% for colaborador in colaboradores %}
@@ -53,8 +71,14 @@
                 {% else %}
                     <p>Nenhum colaborador associado.</p>
                 {% endif %}
+
+                <h2></h2>
+
                 <h1>ESTIMATIVA DE HORAS</h1>
                 <p>{{projeto.hor_proj or 'Não informado'}} horas</p>
+
+                <h2></h2>
+
                 <h1>STATUS</h1>
                 {% if projeto.status_proj %}
                     <p>Ativo</p>
@@ -65,8 +89,7 @@
             </div>
         </div>
 
-    
-
+        <footer><h1>+NR SPACE</h1></footer>
 
 
     </main> 

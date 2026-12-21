@@ -1,6 +1,6 @@
 create table Projeto(
 	id_proj int primary key not null auto_increment,
-    tit_proj varchar(50) not null,
+    tit_proj varchar(100) not null,
     desc_proj varchar(500) not null,
     tec_proj varchar(500),
     hor_proj int,

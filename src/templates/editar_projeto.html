@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>+NR SPACE</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alata&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <main>
+        <header class="cabecalho">
+            <h1>+NR SPACE</h1>
+            <a href="{{ url_for('projetos') }}">Novo Projeto</a>
+        </header>
+
+        <div class="botao-voltar">
+            <a href="{{ url_for('detalhes_projeto', id_proj=projeto.id_proj) }}">&lt; VOLTAR</a>
+        </div>
+
+        <article class="banner">
+            <h1>EDITAR PROJETO</h1>
+        </article>
+
+        <form
+            action="{{ url_for('editar_projeto', id_proj=projeto.id_proj) }}"
+            method="POST"
+            id="formProjeto"
+            class="formulario"
+        >
+
+            <div class="formulario-campo">
+                <label for="tit_proj">Título do projeto</label>
+                <input
+                    type="text"
+                    id="tit_proj"
+                    name="tit_proj"
+                    maxlength="50"
+                    required
+                    value="{{ projeto.tit_proj }}"
+                    size="100"
+                >
+            </div>
+
+            <div class="formulario-campo">
+                <label for="hor_proj">Horas estimadas</label>
+                <input
+                    type="number"
+                    id="hor_proj"
+                    name="hor_proj"
+                    min="1"
+                    value="{{ projeto.hor_proj or '' }}"
+                >
+            </div>
+
+            <div class="formulario-campo">
+                <label for="desc_proj">Descrição do projeto</label>
+                <textarea
+                    id="desc_proj"
+                    name="desc_proj"
+                    maxlength="500"
+                    required
+                >{{ projeto.desc_proj }}</textarea>
+            </div>
+
+            <div class="formulario-campo">
+                <h3>Equipes</h3>
+
+                <div id="listaEquipes">
+                    {% for equipe in equipes %}
+                        <label style="color: black; font-weight: normal; font-size: medium;">
+                            <input
+                                type="checkbox"
+                                name="equipes"
+                                value="{{ equipe.id_equip }}"
+                                {% if equipe.id_equip in equipes_selecionadas %}checked{% endif %}
+                            >
+
+                            {{ equipe.seg_equip }}
+                        </label>
+                        <br>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="formulario-campo">
+                <label for="tec_proj">Tecnologias e Ferramentas</label>
+                <input
+                    type="text"
+                    id="tec_proj"
+                    name="tec_proj"
+                    maxlength="500"
+                    value="{{ projeto.tec_proj or '' }}"
+                >
+            </div>
+
+            <div class="formulario-campo">
+                <h3>Colaboradores</h3>
+
+                <div id="listaColaboradores">
+                    Selecione uma equipe para visualizar os colaboradores.
+                </div>
+            </div>
+
+            <div class="formulario-campo">
+                <label for="nec_proj">Necessidade de colaboração</label>
+                <textarea
+                    id="nec_proj"
+                    name="nec_proj"
+                    maxlength="500"
+                >{{ projeto.nec_proj or '' }}</textarea>
+            </div>
+
+            <div class="formulario-campo">
+                <label for="status_proj">Status</label>
+
+                <select id="status_proj" name="status_proj" required>
+                    <option value="1" {% if projeto.status_proj %}selected{% endif %}>
+                        Ativo
+                    </option>
+
+                    <option value="0" {% if not projeto.status_proj %}selected{% endif %}>
+                        Inativo
+                    </option>
+                </select>
+            
+            </div>
+
+            <div>
+            </div>
+
+            <div class="formulario-campo">
+                <input type="submit" value="Salvar alterações">
+            </div>
+
+        </form>
+
+        <footer>
+            <h1>+NR SPACE</h1>
+        </footer>
+    </main>
+
+    <script id="dadosProjeto" type="application/json">
+        {{ colaboradores_selecionados | tojson }}
+    </script>
+
+    <script src="{{ url_for('static', filename='js/projetos.js') }}"></script>
+</body>
+</html>
