@@ -33,7 +33,7 @@ INSERT INTO Colaborador (nome_col, func_col, id_equip) VALUES
 ('Daniel Souza', 'Analista de Sustentabilidade', 3),
 
 -- EPC / EPCM (4)
-('André Lima', 'Gerente de Projetos', 4),
+('Davi Lima', 'Gerente de Projetos', 4),
 ('Beatriz Gomes', 'Engenheira de Planejamento', 4),
 ('Felipe Rocha', 'Analista de Suprimentos', 4),
 
