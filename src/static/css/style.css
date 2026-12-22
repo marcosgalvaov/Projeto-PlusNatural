@@ -20,7 +20,7 @@
 }
 
 .cabecalho h1 {
-    color: white;
+    color: #929cd6;
 }
 
 .cabecalho a {
@@ -47,17 +47,87 @@
 
 .banner div {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
 }
 
 .banner div input {
     border-radius: 30px;
     border: 2px solid rgb(136, 133, 160);
     background-color: rgb(235, 234, 242);
-    width: 100%;
+    width: 99%;
     margin-right: 1%;
     padding-left: 1%;
     height: 30px;
+}
+
+.area-filtros {
+    margin-top: 15px;
+    margin: 0 5%;
+}
+
+.area-filtros summary {
+    cursor: pointer;
+    font-weight: bold;
+    color: #3f3b93;
+
+}
+
+.filtros-conteudo {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 50px;
+    padding: 2%;
+    border: 2px solid #2C2A59;
+    border-radius: 15px;
+    margin-top: 1%;
+}
+
+.filtro-equipes {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filtro-status {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filtro-equipes label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+}
+
+.filtro-status label {
+    color: #3f3b93;
+    font-weight: bold;
+}
+
+.filtro-equipes input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+}
+
+.filtro-colaboracao {
+    color: #3f3b93;
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#limparFiltros {
+    cursor: pointer;
+    align-self: end;
+    background-color: #3f3b93;
+    border-radius: 30px;
+    padding: 1%;
+    border: none;
+    color: white;
 }
 
 #botao-novo-projeto {
@@ -68,46 +138,80 @@
     border-radius: 30px;
 }
 
+.link-projeto {
+    text-decoration-line: none;
+}
 
 .cartao-projeto {
     display: flex;
     flex-direction: column;
     background-color: #A8B1E6;
     border-radius: 15px;
-    width: 90%;
+    width: 95%;
     margin-bottom: 10%;
     transition: transform 0.1s;
 
 }
 
 .cartao-projeto:hover {
-    transform: scale(1.1);
+    transform: scale(1.09);
     cursor: pointer;
-    background-image: linear-gradient(to top, #A8B1E6, #929cd6 );
+    background-image: linear-gradient(to bottom, #A8B1E6, #8893d6 );
 
 }
 
 .cartao-projeto h1 {
     padding: 5%;
     font-size: medium;
+    color: #3f3b93;
+    font-weight: bold;
+    margin-bottom: 0;
+    padding-bottom: 2%;
 
 }
 
 .cartao-projeto h2 {
     padding: 0 5% 3%;
-    font-size: large;
+    font-size:small;
+    color: rgb(58, 54, 78);
 
+}
+
+.separador {
+    width: 90%;
+    border: none;
+    border-top: 1px solid #3f3b93;
+    margin: 0 5% 5%;
 }
 
 .area-projetos {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
-    margin: 5% ;
+    grid-template-columns: 1fr 1fr 1fr;
+    margin: 5%;
     border: 2px solid #2C2A59;
     border-radius: 15px;
     padding: 2%;
+    padding-top: 3%;
+    padding-left: 3%;
 }
 
+.equipes-projeto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 3% 4%;
+    justify-content: right;
+    text-align: right;
+    margin-top: 1%;
+}
+
+.equipes-projeto span {
+    background-color: #e8f0fa;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    color: #2C2A59;
+}
 
 .caixa-detalhes {
     display: grid;
@@ -123,14 +227,18 @@
     padding: 5%;
     border-radius: 15px;
     margin-right: 5%;
+    border-top-left-radius: 0;
 
 }
 
 .detalhes-gerais h1 {
     font-size: large;
+    color: #3f3b93;
+    font-weight: bold;
+    margin-bottom: 2%;
 }
 
-.detalhes-gerais p {
+.detalhes-gerais h2 {
     margin-bottom: 10%;
 }
 
@@ -144,9 +252,12 @@
 
 .detalhes-especificos h1 {
     font-size: large;
+    color: #3f3b93;
+    font-weight: bold;
+    margin-bottom: 2%;
 }
 
-.detalhes-especificos p {
+.detalhes-especificos h2 {
     margin-bottom: 10%;
 }
 
@@ -167,9 +278,18 @@
     margin-bottom: 5%;
 }
 
+.formulario-campo label, h3 {
+    font-weight: bold;
+    color:#3f3b93;
+    font-size: large;
+    margin-bottom: 1%;
+}
+
 .formulario-campo input {
     height: 30px;
     padding-left: 2%;
+    border-radius: 5px;
+    border: 2px solid #adadad;
 }
 
 .formulario-campo input[type=checkbox] {
@@ -189,7 +309,7 @@
 }
 
 .formulario-campo input[type=submit]:hover {
-    background-color: #858fcb;
+    background-color:#3f3b93;
     color: white;
     transform: scale(1.1);
     cursor: pointer;
@@ -198,6 +318,53 @@
 textarea {
     padding: 2%;
     max-height: 100%;
+    border: 2px solid #adadad;
+    border-radius: 5px;
+    width: 95.5%;
+    min-height: 50px;
+    max-height: 100px;
+    resize: vertical;
+    overflow-y: auto;
+}
+
+.botao-voltar {
+    margin: 2% 5% 0 5%;
+}
+
+.botao-voltar a {
+    text-decoration-line: none;
+    font-weight: bolder;
+    color: #2C2A59;
+    transition: transform 0.2s;
+}
+
+.botao-voltar a:hover {
+    transform: scale(1.2);
+    cursor: pointer;
+    color: #858fcb;
+}
+
+.botao-editar {
+    margin: 5%;
+    text-decoration-line: none;
+    color: #3f3b93;
+    background-color: #A8B1E6;
+    border-top-left-radius: 30px;
+    border-top-right-radius: 30px;
+    padding: 1% 2%;
+    transition: transform 0.1s;
+}
+
+.botao-editar:hover {
+    color: white;
+}
+
+footer {
+    background-color: #2C2A59;
+    text-align: center;
+    padding: 2%;
+    color: #929cd6;
+    margin-top: 5%;
 }
 
 @media (max-width: 1200px) {
@@ -214,5 +381,9 @@ textarea {
     .formulario {
     display: grid;
     grid-template-columns: auto;
+    }
+
+    .area-projetos {
+    grid-template-columns: 1fr 1fr;
     }
 }

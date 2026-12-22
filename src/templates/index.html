@@ -21,21 +21,79 @@
         <article class="banner">
             <h1>PROJETOS</h1>
             <div>
-                <input placeholder="Pesquisar por um projeto">
+                <input type="text" id="buscaProjeto" placeholder="Pesquisar por um projeto...">
             </div>
         </article>
+
+        <details class="area-filtros">
+            <summary>Filtrar projetos</summary>
+
+                <div class="filtros-conteudo">
+
+                    <div class="filtro-equipes">
+                        <h3>Equipes</h3>
+
+                            {% for equipe in equipes_filtro %}
+                            <label>
+                                <input
+                                    type="checkbox"
+                                    name="filtroEquipe"
+                                    value="{{ equipe.seg_equip }}"
+                                >
+                                {{ equipe.seg_equip }}
+                            </label>
+                    {% endfor %}
+                </div>
+
+                <div class="filtro-status">
+                    <label for="filtroStatus">Status do projeto</label>
+
+                     <select id="filtroStatus">
+                        <option value="todos">Todos</option>
+                        <option value="1">Ativos</option>
+                        <option value="0">Inativos</option>
+                     </select>
+                </div>
+
+                <div class="filtro-colaboracao">
+            <label for="filtroColaboracao">Colaboração</label>
+
+                <select id="filtroColaboracao">
+                    <option value="todos">Todos</option>
+                    <option value="sim">Necessita de colaboração</option>
+                    <option value="nao">Não necessita</option>
+                </select>
+            </div>
+
+                <button type="button" id="limparFiltros">
+                    Limpar filtros
+                </button>
+
+            </div>
+        </details>
 
         <article class="area-projetos">
 
             {% for projeto in projetos %}
 
-            <a href="{{ url_for('detalhes_projeto', id_proj=projeto.id_proj) }}" class="link-projeto">
+            <a href="{{ url_for('detalhes_projeto', id_proj=projeto.id_proj) }}" class="link-projeto" data-busca="{{ projeto.tit_proj }} {{ projeto.tec_proj or '' }} {{ projeto.equipes or '' }}" data-equipes="{{ projeto.equipes or '' }}" data-status="{{ 1 if projeto.status_proj else 0 }}" data-colaboracao="{{ 'sim' if projeto.nec_proj and projeto.nec_proj.strip() else 'nao' }}">
                 
                 <div class="cartao-projeto">
 
                     <h1>{{ projeto.tit_proj }}</h1>
 
+                    <hr class="separador">
+
                     <h2>{{ projeto.tec_proj or 'Sem tecnologias cadastradas' }}</h2>
+                    <div class="equipes-projeto">
+                        {% if projeto.equipes %}
+                            {% for equipe in projeto.equipes.split(', ') %}
+                                <span>{{ equipe }}</span>
+                        {% endfor %}
+                        {% else %}
+                            <p>Nenhuma equipe associada.</p>
+                        {% endif %}
+                    </div>
 
                 </div>
 
@@ -47,10 +105,16 @@
 
             {% endfor %}
 
+        <p id="nenhumProjeto" style="display: none;">
+            Nenhum projeto encontrado
+        </p>
         </article>
 
+        <footer><h1>+NR SPACE</h1></footer>
 
-
+    
     </main> 
+
+    <script src="{{ url_for('static', filename='js/projetos.js') }}"></script>
 </body>
 </html>
